@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ExcaliGym</title>
+  <style>html, body, #root { height: 100%; margin: 0; overflow: hidden; }</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    // Use jsdelivr's ESM service
+    import React from "https://cdn.jsdelivr.net/npm/react@18.2.0/+esm";
+    import ReactDOM from "https://cdn.jsdelivr.net/npm/react-dom@18.2.0/+esm";
+    import ExcalidrawLib from "https://cdn.jsdelivr.net/npm/@excalidraw/excalidraw@0.17.0/+esm";
+    
+    const { Excalidraw } = ExcalidrawLib;
+    console.log("Excalidraw component loaded:", typeof Excalidraw);
+    
+    const App = () => {
+      const [api, setApi] = React.useState(null);
+      React.useEffect(() => {
+        if (api) {
+          window.excalidrawAPI = api;
+          console.log("excalidrawAPI exposed on window");
+        }
+      }, [api]);
+      return React.createElement(Excalidraw, {
+        excalidrawAPI: (api) => setApi(api),
+        initialData: { appState: { viewBackgroundColor: "#ffffff" } }
+      });
+    };
+    
+    ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+  </script>
+</body>
+</html>
